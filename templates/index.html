@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PDF Summarizer</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <h2>Upload a PDF to Summarize</h2>
+    <form action="/upload" method="post" enctype="multipart/form-data">
+        <label for="summarizer">Choose summarizer:</label>
+        <select name="summarizer">
+            <option value="LexRank">LexRank</option>
+            <option value="TextRank">TextRank</option>
+            <option value="LSA">LSA</option>
+            <option value="Luhn">Luhn</option>
+        </select>
+        <br><br>
+        <label for="sentences">Number of sentences:</label>
+        <input type="number" name="sentences" value="5" min="1" max="50">
+        <br><br>
+        <input type="file" name="file" accept=".pdf" required>
+        <br><br>
+        <button type="submit">Summarize</button>
+    </form>
+
+    {% if summary %}
+    <h3>Summary:</h3>
+    <p>{{ summary }}</p>
+    {% endif %}
+</body>
+</html>
